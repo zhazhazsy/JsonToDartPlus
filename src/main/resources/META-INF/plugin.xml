@@ -9,7 +9,21 @@
     <resource-bundle>messages.MyBundle</resource-bundle>
 
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.zhazhazsy.jsontodartplus.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.zhazhazsy.jsontodartplus.startup.MyProjectActivity" />
     </extensions>
+
+    <actions>
+        <action id="JsonToDartPlus.JsonToDartPlusAction" 
+                class="com.github.zhazhazsy.jsontodartplus.action.JsonToDartPlusAction"
+                text="JSON to Dart Plus"
+                description="Generate Dart entity classes from JSON">
+            <add-to-group group-id="GenerateGroup" anchor="last"/>
+        </action>
+        
+        <action id="JsonToDartPlus.RegenerateFromJsonAction"
+                class="com.github.zhazhazsy.jsontodartplus.action.RegenerateFromJsonAction"
+                text="Regenerate FromJson"
+                description="Regenerate fromJson method for current Dart class">
+            <add-to-group group-id="GenerateGroup" anchor="last"/>
+        </action>
+    </actions>
 </idea-plugin>
