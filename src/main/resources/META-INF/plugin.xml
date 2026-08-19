@@ -14,8 +14,9 @@
     <actions>
         <action id="JsonToDartPlus.JsonToDartPlusAction" 
                 class="com.github.zhazhazsy.jsontodartplus.action.JsonToDartPlusAction"
-                text="JSON to Dart Plus"
-                description="Generate Dart entity classes from JSON">
+                text="JsonToDartPlus"
+                description="Generate Dart entity class file from JSON">
+            <add-to-group group-id="NewGroup" anchor="first"/>
             <add-to-group group-id="GenerateGroup" anchor="last"/>
         </action>
         

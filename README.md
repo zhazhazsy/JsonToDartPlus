@@ -5,32 +5,31 @@
 [![Downloads](https://img.shields.io/jetbrains/plugin/d/MARKETPLACE_ID.svg)](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID)
 
 <!-- Plugin description -->
-一个强大的 IntelliJ IDEA / Android Studio 插件，用于从 JSON 数据生成 Dart 实体类。支持类型验证、空安全、以及灵活的数值类型选择。
+A powerful IntelliJ IDEA / Android Studio plugin for generating Dart entity classes from JSON data with comprehensive type validation and null safety support.
 
-## 主要功能
+## Key Features
 
-### ✨ 核心功能
+### ✨ Core Functionality
 
-- **JSON 转 Dart 类** - 根据 JSON 数据自动生成 Dart 实体类
-- **空安全支持** - 所有字段默认支持 null 安全（使用 `?` 标记）
-- **类型验证** - 内置 JsonTypeValidator，提供运行时类型检查和友好的错误信息
-- **无命名转换** - 保持 JSON 字段原始名称，不进行 snake_case 到 camelCase 的转换
-- **嵌套对象支持** - 自动识别并生成嵌套的 JSON 对象
-- **List 类型支持** - 正确处理各种 List 类型（包括对象列表）
-- **num 类型选项** - 可选择使用 `num` 类型代替 `int` 和 `double`
+- **JSON to Dart Class Generation** - Automatically generate Dart entity classes from JSON data
+- **Null Safety Support** - All fields are nullable by default (using `?` marker)
+- **Type Validation** - Built-in JsonTypeValidator provides runtime type checking with friendly error messages
+- **No Naming Conversion** - Preserves original JSON field names without snake_case to camelCase conversion
+- **Nested Object Support** - Automatically detects and generates nested JSON objects
+- **List Type Support** - Properly handles various List types including object lists
+- **num Type Option** - Optional use of `num` type instead of `int` and `double`
 
-### 🔄 重新生成 fromJson
+### 🔄 Regenerate fromJson
 
-- **Regenerate FromJson** - 为现有的 Dart 类重新生成 fromJson 方法
-- **多类支持** - 支持一个文件中包含多个类时批量重新生成
-- **智能类型识别** - 正确识别复杂类型如 `List<T>?` 并使用对应的验证器
+- **Regenerate FromJson Action** - Regenerate fromJson methods for existing Dart classes
+- **Multi-Class Support** - Batch regenerate for files containing multiple classes
+- **Smart Type Recognition** - Correctly identifies complex types like `List<T>?` and uses appropriate validators
 
-### ⚙️ 可配置选项
+### ⚙️ Configurable Options
 
-- **自定义 JsonTypeValidator 路径** - 可配置验证器文件的存放位置
-- **数值类型选择** - 可选择使用 `int/double` 或统一的 `num` 类型
-- **偏好记忆** - 记住用户的选择，下次使用时自动恢复
-
+- **Custom JsonTypeValidator Path** - Configure the validator file location
+- **Numeric Type Selection** - Choose between `int/double` or unified `num` type
+- **Preference Memory** - Remembers user choices for next session
 <!-- Plugin description end -->
 
 ## 使用方法
