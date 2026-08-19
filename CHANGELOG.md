@@ -4,7 +4,20 @@
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-03-20
+## [1.1.0] - 2026-08-19
+
+### ✨ Added
+
+- **Right-Click New Action** - Added `JsonToDartPlus` directly in the Project View right-click `New` menu.
+- **Auto PascalCase Class Name** - File name automatically converts to UpperCamelCase (PascalCase) class name in real time.
+- **Auto Dart File Generation** - Directly creates and opens the generated `.dart` entity file in the selected directory.
+- **JSON Formatting & Clear Tools** - Added one-click JSON formatting and clearing tools in the dialog.
+
+### 🐛 Bug Fixes
+
+- Fixed empty `generated` directory creation when opening the input dialog.
+- Fixed VFS synchronization to ensure generated Dart files and validator files appear immediately in IDE project tree.
+- Fixed modal dialog invocation inside WriteAction.
 
 ### ✨ Added
 
@@ -37,5 +50,6 @@
 - Fixed incorrect validator method calls for List types
 - Fixed field parsing that incorrectly matched method body code
 
-[Unreleased]: https://github.com/zhazhazsy/JsonToDartPlus/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/zhazhazsy/JsonToDartPlus/compare/1.1.0...HEAD
+[1.1.0]: https://github.com/zhazhazsy/JsonToDartPlus/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/zhazhazsy/JsonToDartPlus/commits/1.0.0
