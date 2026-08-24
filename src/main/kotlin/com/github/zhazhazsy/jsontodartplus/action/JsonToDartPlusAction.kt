@@ -109,10 +109,10 @@ class JsonToDartPlusAction : AnAction() {
             if (dir != null && dir.isValid) return dir
         }
 
-        // 2. Try current PSI file's directory
-        val psiFile = e.getData(CommonDataKeys.PSI_FILE)
-        if (psiFile != null && psiFile.virtualFile != null) {
-            val dir = psiFile.virtualFile.parent
+        // 2. Try currently active editor's file directory
+        val editorFile = FileEditorManager.getInstance(project).selectedFiles.firstOrNull()
+        if (editorFile != null) {
+            val dir = editorFile.parent
             if (dir != null && dir.isValid) return dir
         }
 

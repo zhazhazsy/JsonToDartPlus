@@ -4,6 +4,18 @@
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-08-24
+
+### 🐛 Bug Fixes
+
+- Added `com.intellij.modules.lang` module dependency to ensure full binary compatibility across all IntelliJ-based IDEs (2024.1+).
+
+## [1.1.1] - 2026-08-21
+
+### 🐛 Bug Fixes
+
+- Fixed binary compatibility issue on IntelliJ IDEA 2024.1+ (IU-241) by eliminating unnecessary `PsiFile` module dependency.
+
 ## [1.1.0] - 2026-08-19
 
 ### ✨ Added
@@ -50,6 +62,8 @@
 - Fixed incorrect validator method calls for List types
 - Fixed field parsing that incorrectly matched method body code
 
-[Unreleased]: https://github.com/zhazhazsy/JsonToDartPlus/compare/1.1.0...HEAD
+[Unreleased]: https://github.com/zhazhazsy/JsonToDartPlus/compare/1.1.2...HEAD
+[1.1.2]: https://github.com/zhazhazsy/JsonToDartPlus/compare/1.1.1...1.1.2
+[1.1.1]: https://github.com/zhazhazsy/JsonToDartPlus/compare/1.1.0...1.1.1
 [1.1.0]: https://github.com/zhazhazsy/JsonToDartPlus/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/zhazhazsy/JsonToDartPlus/commits/1.0.0

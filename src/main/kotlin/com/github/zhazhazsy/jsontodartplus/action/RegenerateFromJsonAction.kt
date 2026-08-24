@@ -7,7 +7,6 @@ import com.intellij.openapi.command.WriteCommandAction
 import com.intellij.openapi.editor.Editor
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.LocalFileSystem
-import com.intellij.psi.PsiFile
 import com.github.zhazhazsy.jsontodartplus.generator.DartTypeValidatorGenerator
 import java.io.File
 
@@ -16,7 +15,6 @@ class RegenerateFromJsonAction : AnAction() {
     override fun actionPerformed(e: AnActionEvent) {
         val project = e.project ?: return
         val editor = e.getData(CommonDataKeys.EDITOR) ?: return
-        val file = e.getData(CommonDataKeys.PSI_FILE) ?: return
         
         // Get the validator path (default to lib/generated)
         val validatorPath = getValidatorPath(project)
@@ -25,11 +23,11 @@ class RegenerateFromJsonAction : AnAction() {
         checkAndCreateValidator(validatorPath, project)
         
         // Parse ALL classes in the Dart file
-        val allClassInfos = parseAllDartClasses(file, editor.document.text)
+        val allClassInfos = parseAllDartClasses(editor.document.text)
         
         if (allClassInfos.isNotEmpty()) {
             // Generate and replace fromJson methods for ALL classes
-            WriteCommandAction.runWriteCommandAction(file.project) {
+            WriteCommandAction.runWriteCommandAction(project) {
                 var modifiedContent = editor.document.text
                 
                 for (classInfo in allClassInfos) {
@@ -44,12 +42,12 @@ class RegenerateFromJsonAction : AnAction() {
                 editor.document.setText(modifiedContent)
                 
                 // Add import if not exists
-                addImportIfNotExists(editor, file, validatorPath)
+                addImportIfNotExists(editor, validatorPath)
             }
         }
     }
     
-    private fun parseAllDartClasses(file: PsiFile, content: String): List<ClassInfo> {
+    private fun parseAllDartClasses(content: String): List<ClassInfo> {
         val result = mutableListOf<ClassInfo>()
         
         // Find all class definitions
@@ -279,30 +277,28 @@ class RegenerateFromJsonAction : AnAction() {
         }
     }
     
-    private fun addImportIfNotExists(editor: Editor, file: PsiFile, validatorPath: String) {
-        WriteCommandAction.runWriteCommandAction(file.project) {
-            val document = editor.document
-            val text = document.text
+    private fun addImportIfNotExists(editor: Editor, validatorPath: String) {
+        val document = editor.document
+        val text = document.text
+        
+        // Check if import already exists
+        if (!text.contains("json_type_validator.dart")) {
+            // Extract project name from path
+            val pathParts = validatorPath.replace("\\", "/").split("/")
+            val libIndex = pathParts.indexOfFirst { it == "lib" }
+            val projectName = if (libIndex > 0) pathParts[libIndex - 1] else "myapp"
             
-            // Check if import already exists
-            if (!text.contains("json_type_validator.dart")) {
-                // Extract project name from path
-                val pathParts = validatorPath.replace("\\", "/").split("/")
-                val libIndex = pathParts.indexOfFirst { it == "lib" }
-                val projectName = if (libIndex > 0) pathParts[libIndex - 1] else "myapp"
-                
-                val importStatement = "import 'package:$projectName/generated/json_type_validator.dart';\n"
-                
-                // Find the position after the last import or at the beginning of the file
-                val lastImportEnd = text.lastIndexOf("import '")
-                if (lastImportEnd != -1) {
-                    val nextNewline = text.indexOf("\n", lastImportEnd)
-                    val insertPos = if (nextNewline != -1) nextNewline + 1 else lastImportEnd
-                    document.insertString(insertPos, importStatement)
-                } else {
-                    // Insert at the beginning
-                    document.insertString(0, importStatement)
-                }
+            val importStatement = "import 'package:$projectName/generated/json_type_validator.dart';\n"
+            
+            // Find the position after the last import or at the beginning of the file
+            val lastImportEnd = text.lastIndexOf("import '")
+            if (lastImportEnd != -1) {
+                val nextNewline = text.indexOf("\n", lastImportEnd)
+                val insertPos = if (nextNewline != -1) nextNewline + 1 else lastImportEnd
+                document.insertString(insertPos, importStatement)
+            } else {
+                // Insert at the beginning
+                document.insertString(0, importStatement)
             }
         }
     }
