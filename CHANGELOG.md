@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-08-26
+
+### 🚀 Compatibility
+
+- Added compatibility support for IntelliJ Platform build `261.*` (IDE 2026.1 / Android Studio latest preview).
+
 ## [1.1.2] - 2026-08-24
 
 ### 🐛 Bug Fixes
